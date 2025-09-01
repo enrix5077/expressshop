@@ -1,0 +1,14 @@
+{
+  "/preview/[storeId]/page": "app/preview/[storeId]/page.js",
+  "/tienda-demo/page": "app/tienda-demo/page.js",
+  "/[slug]/page": "app/[slug]/page.js",
+  "/auth/login/page": "app/auth/login/page.js",
+  "/api/ensure-store/route": "app/api/ensure-store/route.js",
+  "/api/generated-stores/[storeId]/route": "app/api/generated-stores/[storeId]/route.js",
+  "/api/products/route": "app/api/products/route.js",
+  "/dashboard/ai-builder/page": "app/dashboard/ai-builder/page.js",
+  "/dashboard/products/page": "app/dashboard/products/page.js",
+  "/dashboard/generated-stores/page": "app/dashboard/generated-stores/page.js",
+  "/dashboard/page": "app/dashboard/page.js",
+  "/dashboard/chatbot/page": "app/dashboard/chatbot/page.js"
+}

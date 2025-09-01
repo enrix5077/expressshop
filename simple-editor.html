@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Editor Simple - Test</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .editable {
+            cursor: pointer;
+            transition: all 0.2s;
+            position: relative;
+        }
+        .editable:hover {
+            outline: 2px dashed #3b82f6;
+            background: rgba(59, 130, 246, 0.1);
+        }
+        .editable.selected {
+            outline: 2px solid #10b981;
+            background: rgba(16, 185, 129, 0.1);
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Panel lateral -->
+    <div id="editor-panel" class="fixed right-0 top-0 h-full w-80 bg-gray-900 text-white shadow-xl z-50">
+        <div class="p-6">
+            <h3 class="text-lg font-semibold mb-6">🎨 Personalizar</h3>
+            
+            <div class="space-y-4">
+                <div id="edit-info" class="text-sm text-blue-400 bg-blue-600 p-2 rounded" style="display: none;">
+                    ✏️ Editando: <span id="element-name"></span>
+                </div>
+                <textarea 
+                    id="text-input" 
+                    rows="4" 
+                    class="w-full p-3 bg-gray-800 border border-gray-600 rounded text-white"
+                    placeholder="Haz clic en cualquier texto para editarlo..."
+                ></textarea>
+                <button 
+                    id="clear-btn" 
+                    class="text-sm text-gray-400 hover:text-white"
+                    style="display: none;"
+                >
+                    ✕ Deseleccionar
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Contenido -->
+    <main class="pr-80 p-8">
+        <!-- Header -->
+        <header class="py-8 px-4 bg-gradient-to-r from-blue-500 to-purple-600 text-white rounded-lg mb-8">
+            <div class="text-center">
+                <h1 class="editable text-4xl font-bold mb-4" data-id="title">
+                    TechStore Pro
+                </h1>
+                <p class="editable text-xl opacity-90" data-id="subtitle">
+                    Tu tienda de tecnología de confianza
+                </p>
+            </div>
+        </header>
+
+        <!-- Hero -->
+        <section class="py-16 text-center">
+            <h2 class="editable text-3xl font-bold mb-4" data-id="hero-title">
+                Tecnología que une familias
+            </h2>
+            <p class="editable text-lg text-gray-600 mb-8" data-id="hero-subtitle">
+                Productos seleccionados especialmente para crear momentos especiales
+            </p>
+            <button class="editable bg-yellow-500 hover:bg-yellow-600 text-white px-8 py-3 rounded-lg font-semibold" data-id="hero-cta">
+                Ver Productos
+            </button>
+        </section>
+
+        <!-- Products -->
+        <section class="py-16">
+            <div class="text-center mb-12">
+                <h2 class="editable text-3xl font-bold mb-4" data-id="products-title">
+                    Nuestros Productos
+                </h2>
+                <p class="editable text-gray-600" data-id="products-desc">
+                    Descubre nuestra selección exclusiva
+                </p>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        // Estado del editor
+        let selectedElement = null;
+        let originalTexts = {};
+
+        // Referencias DOM
+        const editInfo = document.getElementById('edit-info');
+        const elementName = document.getElementById('element-name');
+        const textInput = document.getElementById('text-input');
+        const clearBtn = document.getElementById('clear-btn');
+
+        // Función para seleccionar elemento
+        function selectElement(element, id, text) {
+            // Deseleccionar anterior
+            if (selectedElement) {
+                selectedElement.classList.remove('selected');
+            }
+
+            // Seleccionar nuevo
+            selectedElement = element;
+            element.classList.add('selected');
+
+            // Actualizar panel
+            elementName.textContent = id;
+            textInput.value = text;
+            editInfo.style.display = 'block';
+            clearBtn.style.display = 'block';
+
+            console.log('✅ Elemento seleccionado:', id, text);
+        }
+
+        // Función para actualizar texto
+        function updateText(newText) {
+            if (selectedElement) {
+                selectedElement.textContent = newText;
+                console.log('📝 Texto actualizado:', newText);
+            }
+        }
+
+        // Event listeners
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('🚀 Editor cargado');
+
+            // Hacer todos los elementos editables
+            const editableElements = document.querySelectorAll('.editable');
+            console.log('📝 Elementos editables encontrados:', editableElements.length);
+
+            editableElements.forEach(element => {
+                const id = element.getAttribute('data-id');
+                const text = element.textContent.trim();
+                originalTexts[id] = text;
+
+                element.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    console.log('🖱️ Click en:', id, text);
+                    selectElement(element, id, text);
+                });
+            });
+
+            // Editor en tiempo real
+            textInput.addEventListener('input', function(e) {
+                updateText(e.target.value);
+            });
+
+            // Deseleccionar
+            clearBtn.addEventListener('click', function() {
+                if (selectedElement) {
+                    selectedElement.classList.remove('selected');
+                }
+                selectedElement = null;
+                textInput.value = '';
+                editInfo.style.display = 'none';
+                clearBtn.style.display = 'none';
+            });
+        });
+    </script>
+</body>
+</html>

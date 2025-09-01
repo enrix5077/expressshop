@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🤖 AI Store Editor - Demo Interactivo</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .chat-gradient { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
+        .product-card { transition: all 0.3s ease; }
+        .product-card:hover { transform: translateY(-5px); box-shadow: 0 20px 40px rgba(0,0,0,0.1); }
+    </style>
+</head>
+<body class="bg-gray-50">
+    
+    <!-- Simulación de ExpressShop con AI Editor -->
+    <div class="relative min-h-screen">
+        
+        <!-- Tienda Demo -->
+        <div id="store-container">
+            <header class="h-96 relative overflow-hidden" style="background: linear-gradient(135deg, #3B82F6, #1D4ED8);">
+                <div class="absolute inset-0 bg-black/20"></div>
+                <div class="relative z-10 flex items-center justify-center h-full text-center text-white">
+                    <div>
+                        <h1 id="store-title" class="text-5xl font-bold mb-4">Toksi Paletas</h1>
+                        <p id="store-description" class="text-xl opacity-90 mb-8">Las mejores paletas de la nevada</p>
+                        <button class="bg-white text-blue-600 px-8 py-3 rounded-full font-semibold hover:bg-gray-100 transition-colors">
+                            Ver Productos
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Header Image (único lugar donde aparece imagen actualmente) -->
+                <img id="header-image" src="https://source.unsplash.com/1200x400/?ice-cream,popsicle&sig=12345" 
+                     alt="Header" class="absolute inset-0 w-full h-full object-cover opacity-30" 
+                     onerror="this.style.display='none'">
+            </header>
+
+            <!-- Productos -->
+            <section class="py-16 px-4">
+                <div class="max-w-6xl mx-auto">
+                    <h2 class="text-3xl font-bold text-center mb-12">Nuestros Productos</h2>
+                    <div id="products-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                        
+                        <!-- Producto 1 -->
+                        <div class="product-card bg-white rounded-xl shadow-lg overflow-hidden">
+                            <div class="h-48 bg-gray-200 relative">
+                                <img id="product-1-image" 
+                                     src="https://source.unsplash.com/400x300/?ice-cream,strawberry&sig=1001" 
+                                     alt="Paleta de Fresa" 
+                                     class="w-full h-full object-cover"
+                                     onerror="showImageError(this, 'Paleta de Fresa')">
+                                <div class="absolute inset-0 flex items-center justify-center bg-gray-300 text-gray-600" style="display: none;">
+                                    <div class="text-center">
+                                        <div class="text-4xl mb-2">🍓</div>
+                                        <div class="text-sm">Imagen no disponible</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="p-6">
+                                <h3 class="font-bold text-lg mb-2">Paleta de Fresa</h3>
+                                <p class="text-gray-600 text-sm mb-4">Deliciosa paleta natural de fresa</p>
+                                <div class="flex items-center justify-between">
+                                    <span class="text-2xl font-bold text-blue-600">$2.50</span>
+                                    <button class="bg-blue-500 text-white px-4 py-2 rounded-lg hover:bg-blue-600 transition-colors">
+                                        Agregar
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Producto 2 -->
+                        <div class="product-card bg-white rounded-xl shadow-lg overflow-hidden">
+                            <div class="h-48 bg-gray-200 relative">
+                                <img id="product-2-image" 
+                                     src="https://source.unsplash.com/400x300/?ice-cream,chocolate&sig=1002" 
+                                     alt="Paleta de Chocolate" 
+                                     class="w-full h-full object-cover"
+                                     onerror="showImageError(this, 'Paleta de Chocolate')">
+                                <div class="absolute inset-0 flex items-center justify-center bg-gray-300 text-gray-600" style="display: none;">
+                                    <div class="text-center">
+                                        <div class="text-4xl mb-2">🍫</div>
+                                        <div class="text-sm">Imagen no disponible</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="p-6">
+                                <h3 class="font-bold text-lg mb-2">Paleta de Chocolate</h3>
+                                <p class="text-gray-600 text-sm mb-4">Rica paleta de chocolate belga</p>
+                                <div class="flex items-center justify-between">
+                                    <span class="text-2xl font-bold text-blue-600">$3.00</span>
+                                    <button class="bg-blue-500 text-white px-4 py-2 rounded-lg hover:bg-blue-600 transition-colors">
+                                        Agregar
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Producto 3 -->
+                        <div class="product-card bg-white rounded-xl shadow-lg overflow-hidden">
+                            <div class="h-48 bg-gray-200 relative">
+                                <img id="product-3-image" 
+                                     src="https://source.unsplash.com/400x300/?ice-cream,mango&sig=1003" 
+                                     alt="Paleta de Mango" 
+                                     class="w-full h-full object-cover"
+                                     onerror="showImageError(this, 'Paleta de Mango')">
+                                <div class="absolute inset-0 flex items-center justify-center bg-gray-300 text-gray-600" style="display: none;">
+                                    <div class="text-center">
+                                        <div class="text-4xl mb-2">🥭</div>
+                                        <div class="text-sm">Imagen no disponible</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="p-6">
+                                <h3 class="font-bold text-lg mb-2">Paleta de Mango</h3>
+                                <p class="text-gray-600 text-sm mb-4">Exótica paleta tropical de mango</p>
+                                <div class="flex items-center justify-between">
+                                    <span class="text-2xl font-bold text-blue-600">$2.75</span>
+                                    <button class="bg-blue-500 text-white px-4 py-2 rounded-lg hover:bg-blue-600 transition-colors">
+                                        Agregar
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- 🤖 AI CHAT EDITOR (Simulación) -->
+        <div id="ai-chat" class="fixed bottom-6 right-6 z-50">
+            
+            <!-- Chat Button -->
+            <button id="chat-button" onclick="toggleChat()" 
+                    class="w-14 h-14 bg-gradient-to-r from-blue-500 to-purple-500 text-white rounded-full shadow-xl hover:shadow-2xl transition-all duration-300 flex items-center justify-center relative">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/>
+                </svg>
+                <div class="absolute -top-1 -right-1 w-4 h-4 bg-red-500 rounded-full flex items-center justify-center">
+                    <span class="text-xs text-white">✨</span>
+                </div>
+            </button>
+
+            <!-- Chat Panel -->
+            <div id="chat-panel" class="hidden absolute bottom-16 right-0 w-80 bg-white rounded-2xl shadow-2xl border">
+                <!-- Header -->
+                <div class="chat-gradient text-white p-4 rounded-t-2xl">
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center space-x-3">
+                            <div class="w-8 h-8 bg-white/20 rounded-full flex items-center justify-center">
+                                🤖
+                            </div>
+                            <div>
+                                <div class="font-semibold">AI Store Editor</div>
+                                <div class="text-xs opacity-80">Personaliza tu tienda</div>
+                            </div>
+                        </div>
+                        <button onclick="toggleChat()" class="text-white/80 hover:text-white">✕</button>
+                    </div>
+                </div>
+
+                <!-- Quick Actions -->
+                <div class="p-3 border-b bg-gray-50">
+                    <div class="flex flex-wrap gap-2 text-xs">
+                        <button onclick="executeCommand('mejorar colores')" class="px-3 py-1 bg-blue-100 text-blue-700 rounded-full hover:bg-blue-200 transition-colors">🎨 Colores</button>
+                        <button onclick="executeCommand('layout moderno')" class="px-3 py-1 bg-green-100 text-green-700 rounded-full hover:bg-green-200 transition-colors">📱 Layout</button>
+                        <button onclick="executeCommand('mejorar imágenes')" class="px-3 py-1 bg-purple-100 text-purple-700 rounded-full hover:bg-purple-200 transition-colors">🖼️ Imágenes</button>
+                        <button onclick="executeCommand('hacer más atractivo')" class="px-3 py-1 bg-yellow-100 text-yellow-700 rounded-full hover:bg-yellow-200 transition-colors">✨ Mejorar</button>
+                    </div>
+                </div>
+
+                <!-- Messages -->
+                <div id="messages" class="h-60 overflow-y-auto p-4 space-y-3">
+                    <div class="bg-gradient-to-r from-purple-100 to-blue-100 p-3 rounded-2xl text-sm">
+                        <div class="font-medium mb-1">🤖 AI Assistant</div>
+                        <div>¡Hola! Soy tu asistente IA. Puedo ayudarte a:</div>
+                        <div class="mt-2 text-xs space-y-1">
+                            <div>• 🎨 Cambiar colores y estilos</div>
+                            <div>• 📱 Modificar layouts</div>
+                            <div>• 🖼️ Mejorar imágenes</div>
+                            <div>• ✍️ Editar textos</div>
+                        </div>
+                        <div class="mt-2 font-medium">¿Qué quieres cambiar?</div>
+                    </div>
+                </div>
+
+                <!-- Input -->
+                <div class="p-4 border-t">
+                    <div class="flex items-center space-x-2">
+                        <input id="chat-input" type="text" placeholder="Escribe qué quieres cambiar..." 
+                               class="flex-1 px-3 py-2 border rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm"
+                               onkeypress="handleEnter(event)">
+                        <button onclick="sendMessage()" class="p-2 bg-blue-500 text-white rounded-xl hover:bg-blue-600 transition-colors">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let chatVisible = false;
+        
+        // Toggle chat
+        function toggleChat() {
+            const panel = document.getElementById('chat-panel');
+            const button = document.getElementById('chat-button');
+            
+            chatVisible = !chatVisible;
+            
+            if (chatVisible) {
+                panel.classList.remove('hidden');
+                button.style.transform = 'scale(0.9)';
+            } else {
+                panel.classList.add('hidden');
+                button.style.transform = 'scale(1)';
+            }
+        }
+
+        // Handle enter key
+        function handleEnter(event) {
+            if (event.key === 'Enter') {
+                sendMessage();
+            }
+        }
+
+        // Send message
+        function sendMessage() {
+            const input = document.getElementById('chat-input');
+            const message = input.value.trim();
+            
+            if (message) {
+                addMessage('user', message);
+                input.value = '';
+                
+                // Simulate AI processing
+                setTimeout(() => {
+                    executeCommand(message);
+                }, 500);
+            }
+        }
+
+        // Execute AI command
+        function executeCommand(command) {
+            const cmd = command.toLowerCase();
+            
+            if (cmd.includes('color') || cmd.includes('colores')) {
+                changeColors();
+                addMessage('ai', '✅ Colores cambiados! Apliqué un nuevo esquema de colores moderno.');
+            } else if (cmd.includes('imagen') || cmd.includes('imágenes')) {
+                refreshImages();
+                addMessage('ai', '✅ Imágenes actualizadas! Renové todas las fotos con imágenes HD de Unsplash.');
+            } else if (cmd.includes('layout') || cmd.includes('moderno')) {
+                modernizeLayout();
+                addMessage('ai', '✅ Layout modernizado! Apliqué un diseño más contemporáneo.');
+            } else if (cmd.includes('atractivo') || cmd.includes('mejorar')) {
+                improveOverall();
+                addMessage('ai', '✅ Tienda mejorada! Apliqué mejoras generales de diseño y usabilidad.');
+            } else {
+                addMessage('ai', `Entiendo que quieres: "${command}"\n\n💡 Prueba comandos como:\n• "cambiar colores"\n• "mejorar imágenes"\n• "layout más moderno"`);
+            }
+        }
+
+        // Add message to chat
+        function addMessage(type, content) {
+            const messages = document.getElementById('messages');
+            const messageDiv = document.createElement('div');
+            
+            if (type === 'user') {
+                messageDiv.className = 'flex justify-end';
+                messageDiv.innerHTML = `<div class="bg-blue-500 text-white p-3 rounded-2xl max-w-[85%] text-sm">${content}</div>`;
+            } else {
+                messageDiv.className = 'bg-gray-100 p-3 rounded-2xl text-sm';
+                messageDiv.innerHTML = `<div class="font-medium mb-1">🤖 AI Assistant</div><div class="whitespace-pre-wrap">${content}</div>`;
+            }
+            
+            messages.appendChild(messageDiv);
+            messages.scrollTop = messages.scrollHeight;
+        }
+
+        // AI Actions
+        function changeColors() {
+            const colors = [
+                { primary: '#10B981', secondary: '#059669', name: 'Verde Moderno' },
+                { primary: '#F59E0B', secondary: '#D97706', name: 'Dorado Elegante' },
+                { primary: '#EC4899', secondary: '#BE185D', name: 'Rosa Vibrante' },
+                { primary: '#8B5CF6', secondary: '#7C3AED', name: 'Púrpura Creativo' }
+            ];
+            
+            const color = colors[Math.floor(Math.random() * colors.length)];
+            
+            // Change header gradient
+            const header = document.querySelector('header');
+            header.style.background = `linear-gradient(135deg, ${color.primary}, ${color.secondary})`;
+            
+            // Change prices color
+            document.querySelectorAll('.text-blue-600').forEach(el => {
+                el.style.color = color.primary;
+            });
+            
+            // Change buttons
+            document.querySelectorAll('.bg-blue-500').forEach(el => {
+                el.style.backgroundColor = color.primary;
+            });
+        }
+
+        function refreshImages() {
+            const timestamp = Date.now();
+            
+            // Update product images with new random parameters
+            document.getElementById('product-1-image').src = `https://source.unsplash.com/400x300/?ice-cream,strawberry,popsicle&sig=${timestamp}`;
+            document.getElementById('product-2-image').src = `https://source.unsplash.com/400x300/?ice-cream,chocolate,dessert&sig=${timestamp + 1}`;
+            document.getElementById('product-3-image').src = `https://source.unsplash.com/400x300/?ice-cream,mango,tropical&sig=${timestamp + 2}`;
+            document.getElementById('header-image').src = `https://source.unsplash.com/1200x400/?ice-cream,shop,colorful&sig=${timestamp + 3}`;
+        }
+
+        function modernizeLayout() {
+            // Add modern animations
+            document.querySelectorAll('.product-card').forEach((card, index) => {
+                card.style.animation = `fadeInUp 0.6s ease ${index * 0.1}s both`;
+            });
+            
+            // Modern shadows
+            document.querySelectorAll('.product-card').forEach(card => {
+                card.style.boxShadow = '0 10px 30px rgba(0,0,0,0.1)';
+            });
+        }
+
+        function improveOverall() {
+            changeColors();
+            refreshImages();
+            modernizeLayout();
+            
+            // Add subtle animations
+            document.getElementById('store-title').style.animation = 'pulse 2s ease-in-out infinite';
+        }
+
+        // Handle image errors
+        function showImageError(img, productName) {
+            const container = img.parentElement;
+            const errorDiv = container.querySelector('.absolute');
+            img.style.display = 'none';
+            errorDiv.style.display = 'flex';
+        }
+
+        // CSS animations
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes fadeInUp {
+                from { opacity: 0; transform: translateY(30px); }
+                to { opacity: 1; transform: translateY(0); }
+            }
+            @keyframes pulse {
+                0%, 100% { transform: scale(1); }
+                50% { transform: scale(1.05); }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+
+    <!-- Información del Demo -->
+    <div class="fixed top-4 left-4 bg-white p-4 rounded-lg shadow-lg max-w-sm z-40">
+        <div class="flex items-center space-x-2 mb-2">
+            <span class="text-2xl">🚀</span>
+            <div class="font-bold text-gray-800">Demo AI Store Editor</div>
+        </div>
+        <div class="text-sm text-gray-600 space-y-1">
+            <div>• <strong>Chat IA:</strong> Botón flotante abajo derecha</div>
+            <div>• <strong>Comandos:</strong> "cambiar colores", "mejorar imágenes"</div>
+            <div>• <strong>Control total:</strong> Como Windsurf pero para tiendas</div>
+        </div>
+        <div class="mt-3 p-2 bg-blue-50 rounded text-xs text-blue-700">
+            <strong>🎯 Problema identificado:</strong> Solo aparece imagen en header, productos sin imágenes reales.
+        </div>
+    </div>
+
+</body>
+</html>

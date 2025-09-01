@@ -1,0 +1,3 @@
+@echo off
+echo Iniciando ExpressShop...
+npm run dev
